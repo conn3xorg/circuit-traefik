@@ -30,13 +30,13 @@ variable "ssh_become" {
 
 variable "traefik_version" {
   type        = string
-  default     = "3.7.21"
+  default     = "3.7.23"
   nullable    = false
   description = "Traefik release to install, without the leading v. Raising it upgrades Traefik in place. Null means the default."
 
   validation {
     condition     = can(regex("^3\\.[0-9]+\\.[0-9]+(-[0-9A-Za-z.]+)?$", var.traefik_version))
-    error_message = "traefik_version is a Traefik 3 release number without the leading v, such as \"3.7.21\"."
+    error_message = "traefik_version is a Traefik 3 release number without the leading v, such as \"3.7.23\"."
   }
 }
 
@@ -45,8 +45,8 @@ variable "checksums" {
   description = "SHA-256 of the release tarball for each architecture, from the release's checksums file. Change these with traefik_version. Null means the default."
   nullable    = false
   default = {
-    amd64 = "4e0b8decb7c4e8a8293672d437798c4550ef0c32a98237b4678be46eb156a445"
-    arm64 = "07e5725b0193506fb74d642b1b854448e896c7b7382cdcbf9d216042c1066add"
+    amd64 = "7e3200cbf6fc30b86cdd8eedac46f23dc042d32668c9f2688f6a27dd03a5c1e3"
+    arm64 = "f4d40ecea4060bf04e7617f12a49491e5586ec359dcf9a88cfc1acfafb4694fe"
   }
 }
 
